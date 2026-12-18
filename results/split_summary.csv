@@ -1,0 +1,4 @@
+,years,rows,companies,positives,positive_rate_%
+train,1999-2011,55927,7719,403,0.72
+val,2012-2014,10473,4074,87,0.83
+test,2015-2018,12282,3700,119,0.97

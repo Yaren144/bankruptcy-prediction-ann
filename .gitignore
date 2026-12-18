@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Editor / tool folders
+.vscode/
+.github/modernize/
+
+# Dataset is not redistributed: download it from Kaggle (see README)
+american_bankruptcy.csv

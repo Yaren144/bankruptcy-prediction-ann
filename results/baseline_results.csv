@@ -1,0 +1,5 @@
+model,split,PR_AUC,ROC_AUC,precision,recall,F1,TP,FP_false_alarms,FN_missed,TN,threshold
+LogReg,val,0.072,0.8691,0.0932,0.1724,0.121,15,146,72,10240,0.0381
+LogReg,test,0.1619,0.8965,0.1795,0.2941,0.2229,35,160,84,12003,0.0381
+RandomForest,val,0.1935,0.9123,0.2979,0.3218,0.3094,28,66,59,10320,0.0676
+RandomForest,test,0.305,0.9334,0.2577,0.4202,0.3195,50,144,69,12019,0.0676

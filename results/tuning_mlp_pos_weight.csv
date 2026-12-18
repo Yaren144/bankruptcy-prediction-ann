@@ -1,0 +1,7 @@
+model,pos_weight,val_PR_AUC_mean,val_PR_AUC_std
+MLP-1,none,0.1769,0.003
+MLP-1,sqrt,0.195,0.0243
+MLP-1,full,0.156,0.0115
+MLP-2,none,0.1753,0.0167
+MLP-2,sqrt,0.1995,0.0051
+MLP-2,full,0.1695,0.0096

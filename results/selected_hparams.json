@@ -1,0 +1,17 @@
+{
+  "LogReg": {
+    "C": 10,
+    "class_weight": null
+  },
+  "RandomForest": {
+    "min_samples_leaf": 50,
+    "max_features": 0.5,
+    "class_weight": null
+  },
+  "MLP-1": {
+    "pos_weight": "sqrt"
+  },
+  "MLP-2": {
+    "pos_weight": "sqrt"
+  }
+}

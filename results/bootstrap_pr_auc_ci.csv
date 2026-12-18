@@ -1,0 +1,8 @@
+,estimate,ci_low,ci_high,share_of_bootstrap_samples_above_0
+LogReg,0.1619,0.1017,0.2276,
+RandomForest,0.305,0.2185,0.3879,
+MLP-1,0.2905,0.2066,0.375,
+MLP-2,0.2582,0.1826,0.3415,
+MLP-1 minus RandomForest,-0.0141,-0.0708,0.0423,0.305
+MLP-1 minus MLP-2,0.0323,0.0015,0.0618,0.978
+MLP-1 minus LogReg,0.1278,0.0743,0.1837,1.0
