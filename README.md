@@ -84,8 +84,8 @@ We use ratios instead of raw values because raw values scale with firm size and 
 | Random guess | 0.010 | 0.500 | - | - | - | - |
 | Logistic Regression | 0.162 | 0.896 | 0.18 | 0.29 | 35 | 160 |
 | Random Forest | 0.305 | 0.933 | 0.26 | 0.42 | 50 | 144 |
-| **MLP-1** (5 seeds) | **0.312 ± 0.030** | 0.930 ± 0.002 | 0.22 ± 0.03 | 0.45 ± 0.02 | 54.0 ± 2.5 | 190 ± 37 |
-| MLP-2 (5 seeds) | 0.286 ± 0.017 | 0.928 ± 0.003 | 0.31 ± 0.09 | 0.32 ± 0.10 | 37.6 ± 12.1 | 100 ± 69 |
+| **MLP-1** (5 seeds) | **0.312 ± 0.031** | 0.930 ± 0.002 | 0.21 ± 0.02 | 0.47 ± 0.03 | 55.6 ± 3.2 | 212 ± 39 |
+| MLP-2 (5 seeds) | 0.283 ± 0.014 | 0.928 ± 0.003 | 0.22 ± 0.03 | 0.41 ± 0.08 | 48.4 ± 9.6 | 177 ± 57 |
 
 The values above are from one full run. Re-running on another machine can change the MLP values slightly (about ±0.01 PR-AUC), because dropout and parallel computation are not fully deterministic across platforms.
 
@@ -97,9 +97,9 @@ The values above are from one full run. Re-running on another machine can change
 ### Key findings
 1. **Non-linear models clearly beat the linear baseline.** MLP-1 and Random Forest have about twice the PR-AUC of Logistic Regression, and about 31 times that of random guessing. Interactions between ratios matter (for example, high leverage together with negative profitability).
 2. **The ANN does not significantly beat a tuned Random Forest.** With 11 tabular inputs, MLP-1 and Random Forest perform the same within statistical uncertainty. Which one ranks first changes between labeling settings (Section 5).
-3. **More depth does not help.** MLP-2 has 7 times more parameters, but its PR-AUC is not higher than MLP-1's and its results vary more across seeds. One hidden layer has enough capacity for 11 inputs.
+3. **More depth does not help.** MLP-2 has 7 times more parameters, but its PR-AUC is lower than MLP-1's (0.283 vs 0.312), and its threshold-based results (recall, number of bankruptcies caught) vary more across seeds. One hidden layer has enough capacity for 11 inputs.
 4. **Tuning the baseline changed the conclusion.** A first, untuned Random Forest with class weighting reached only 0.137 PR-AUC, which made the ANN look about two times better. After a fair validation-based search, the gap disappeared. Strong class weighting hurt the ranking quality of all models. Imbalance is better handled by selecting the threshold on validation.
-5. **Practical use.** At the validation-chosen threshold, MLP-1 catches about 45% of bankruptcies. For each correct alarm there are about 3-4 false alarms. In total it raises about 240 alarms over roughly 12,300 test firm-years, i.e. it flags about 2% of firms. This is useful as a **screening / watch-list tool**, not as an automatic decision.
+5. **Practical use.** At the validation-chosen threshold, MLP-1 catches about 47% of bankruptcies. For each correct alarm there are about 4 false alarms. In total it raises about 270 alarms over roughly 12,300 test firm-years, i.e. it flags about 2% of firms. This is useful as a **screening / watch-list tool**, not as an automatic decision.
 
 ### Error analysis (`analysis.py`)
 - **Missed bankruptcies look healthier on paper than caught ones.** Their median market value / liabilities is 0.38 (caught: 0.04) and their current ratio is 1.20 (caught: 0.49). Many failures are not visible in the previous year's accounts. Possible reasons are sudden events, debt maturities, or a market that has not priced the distress yet.
@@ -110,9 +110,9 @@ The values above are from one full run. Re-running on another machine can change
 ## 5. Sensitivity analysis of the labeling assumption (`sensitivity.py`)
 | Setting | Description | Test positives | RF PR-AUC | MLP-1 PR-AUC | MLP-2 PR-AUC | LogReg PR-AUC |
 |---|---|---|---|---|---|---|
-| main | last observed year = 1 | 119 | 0.305 | 0.310 | 0.283 | 0.162 |
-| horizon_2 | last two years = 1 (bankruptcy within 2 years) | 202 | 0.265 | 0.294 | 0.281 | 0.148 |
-| no_gap | failed firms with missing years removed | 105 | 0.279 | 0.264 | 0.239 | 0.150 |
+| main | last observed year = 1 | 119 | 0.305 | 0.309 | 0.278 | 0.162 |
+| horizon_2 | last two years = 1 (bankruptcy within 2 years) | 202 | 0.265 | 0.294 | 0.280 | 0.148 |
+| no_gap | failed firms with missing years removed | 105 | 0.279 | 0.269 | 0.248 | 0.150 |
 
 (MLPs: mean over 3 seeds; full table with lift over random in `results/sensitivity_labeling.csv`.)
 
